@@ -1,0 +1,62 @@
+{
+    "name": "📚 记忆库夜间整理",
+    "description": "每天22:00主动扫描当天活跃会话并把 90 Memory/inbox 的流水合并去重进 projects/habits，更新索引，记日志（周日顺带复盘）。⚠️ 导入后请把「让AI执行整理」节点里的 character_card_name 改成你的维护角色卡名，chat_id 改成你专门新建的维护会话ID。",
+    "nodes": [
+        {
+            "__type": "com.ai.assistance.operit.data.model.TriggerNode",
+            "id": "n_trigger",
+            "name": "每晚22点",
+            "triggerType": "schedule",
+            "triggerConfig": {
+                "cron_expression": "0 22 * * *",
+                "enabled": "true",
+                "repeat": "true",
+                "schedule_type": "cron"
+            }
+        },
+        {
+            "__type": "com.ai.assistance.operit.data.model.TriggerNode",
+            "id": "n_manual",
+            "name": "手动触发"
+        },
+        {
+            "__type": "com.ai.assistance.operit.data.model.ExecuteNode",
+            "id": "n_agent",
+            "name": "让AI执行整理",
+            "actionType": "extended_chat:chat_with_agent",
+            "actionConfig": {
+                "character_card_name": {
+                    "__type": "com.ai.assistance.operit.data.model.ParameterValue.StaticValue",
+                    "value": "在这里填写你的角色卡名称"
+                },
+                "chat_id": {
+                    "__type": "com.ai.assistance.operit.data.model.ParameterValue.StaticValue",
+                    "value": "在这里填写你的维护专用会话ID（留空则自动新建）"
+                },
+                "message": {
+                    "__type": "com.ai.assistance.operit.data.model.ParameterValue.StaticValue",
+                    "value": "【记忆库夜间整理】现在是每晚22:00的定时任务。请先读取 /sdcard/Documents/ObsidianVault/90 Memory/_sop/夜间整理SOP.md，然后严格按SOP执行：第0步主动扫描最近24小时活跃会话、提炼值得长期保留的信息；再处理inbox、去重合并进projects/habits、更新索引、记日志；如果今天是周日，额外完成每周复盘步骤。需要的工具直接调用。完成后按SOP要求回复一行摘要。"
+                },
+                "timeout": {
+                    "__type": "com.ai.assistance.operit.data.model.ParameterValue.StaticValue",
+                    "value": "300"
+                }
+            }
+        }
+    ],
+    "connections": [
+        {
+            "id": "c_schedule_to_agent",
+            "sourceNodeId": "n_trigger",
+            "targetNodeId": "n_agent",
+            "condition": "on_success"
+        },
+        {
+            "id": "c_manual_to_agent",
+            "sourceNodeId": "n_manual",
+            "targetNodeId": "n_agent",
+            "condition": "on_success"
+        }
+    ],
+    "enabled": true
+}
