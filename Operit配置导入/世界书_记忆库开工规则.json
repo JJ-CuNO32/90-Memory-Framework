@@ -1,0 +1,15 @@
+[
+  {
+    "name": "记忆库开工规则（90 Memory）",
+    "content": "【跨项目长期记忆库 · 开工必读规则】\n库位置：/sdcard/Documents/ObsidianVault/90 Memory\n（本条为背景规则；纯闲聊时无需提及，涉及项目、工程、长期任务时必须遵守。）\n1. 每次开工处理项目相关工作前，先读总索引 /sdcard/Documents/ObsidianVault/90 Memory/_INDEX.md。\n2. 再只读当前相关的 projects/<项目名>.md；涉及个人偏好查 habits/。不要整库翻找；archive/ 仅当索引指向时才读。\n3. 有值得记的就记：出现值得长期保留的新事实/关键决策/使用习惯时，追加一行到 /sdcard/Documents/ObsidianVault/90 Memory/inbox/keep.md，格式 `YYYY-MM-DD | 项目名 | 事实/决策/习惯 | 内容`。无需等用户点名、自行判断；但不必全部记入——日常操作过程、一次性折腾、过程性闲聊跳过。绝不直接改写正式页面，绝不覆盖已有内容（修正旧结论=追加修正行）。\n4. 敏感信息（APIKey、Token、密码、验证码等任何凭据）一律不入库：发现即丢弃，并提醒一句。\n5. 每晚22:00夜间整理（周日含复盘）由工作流自动执行，主动归纳当天会话（按「有值得记」筛选，不全部记入）；SOP在 _sop/ 目录。",
+    "keywords": [],
+    "is_regex": false,
+    "case_sensitive": false,
+    "always_active": true,
+    "enabled": true,
+    "priority": 10,
+    "scan_depth": 0,
+    "inject_target": "system",
+    "character_card_id": ""
+  }
+]
