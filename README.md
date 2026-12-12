@@ -83,6 +83,19 @@ Operit配置导入/
 
 ## 许可
 
-MIT License · 随便用、随便改，署名别删。
+**Apache License 2.0**
+
+可以随便用、随便改、随便再分发，也可以商业化——但你必须做到两件事：
+
+1. **保留 `LICENSE` 与 `NOTICE` 文件**，不得删除或改写其中的版权与来源声明；
+2. 修改过的文件要**标注已修改**。
+
+换句话说：你可以拿它赚钱，但不能把「JJ-CuNO32」这个名字抹掉。
+
+```
+Copyright 2026 JJ-CuNO32
+Licensed under the Apache License, Version 2.0
+http://www.apache.org/licenses/LICENSE-2.0
+```
 
 作者：**JJ-CuNO32**
